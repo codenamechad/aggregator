@@ -1,8 +1,6 @@
-import { readConfig, setUser } from "../config";
+import {  setUser } from "../config";
 import { createUser, getUser, getUsers } from "../lib/db/queries/users";
-import { Config } from "../config";
-import { UserCommandHandler } from "./command";
-import { read } from "fs";
+
 export async function handlerLogin(cmdName: string, ...args: string[]){
     if(args.length !== 1){
         throw new Error(`usage: ${cmdName} <name>`)

@@ -22,6 +22,20 @@
       "when": 1765827720309,
       "tag": "0002_whole_carnage",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1766424693219,
+      "tag": "0003_nostalgic_the_hood",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1766596341634,
+      "tag": "0004_dapper_omega_red",
+      "breakpoints": true
     }
   ]
 }

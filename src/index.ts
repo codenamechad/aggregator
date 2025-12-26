@@ -7,14 +7,12 @@ import { handlerAddFeed, handlerListFeeds } from "./commands/feeds";
 import { handlerFollow, handlerListFollows } from "./commands/follow";
 import { middlewareLoggedIn } from "./middleware";
 import { handlerUnfollow } from "./commands/unfollow";
+import { handlerBrowse } from "./commands/browse";
 
-
-async function main() {
  
-
-  const args = process.argv.slice(2);
-
-  if (args.length < 1 ) {
+async function main() {
+ const args = process.argv.slice(2);
+ if (args.length < 1 ) {
     console.log("usage: cli <command> [args...]");
     process.exit(1);
   }
@@ -32,6 +30,7 @@ async function main() {
   registerCommand(registry, "follow", middlewareLoggedIn(handlerFollow))
   registerCommand(registry, "following", middlewareLoggedIn(handlerListFollows))
   registerCommand(registry, "unfollow", middlewareLoggedIn(handlerUnfollow))
+  registerCommand(registry, "browse", middlewareLoggedIn(handlerBrowse))
   try {
     await runCommand(registry, cmdName, ...cmdArgs);
   } catch (err) {
